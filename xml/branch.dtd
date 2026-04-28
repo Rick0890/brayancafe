@@ -1,0 +1,7 @@
+<!ELEMENT branch(item+)>
+<!ELEMENT item (adress, contact, openingHours)>
+<!ELEMENT openingHours (weekday, weekend)>
+<!ELEMENT adress (#PCDATA)>
+<!ELEMENT contact (#PCDATA)>
+<!ELEMENT weekday (#PCDATA)>
+<!ELEMENT weekend (#PCDATA)>
