@@ -1,51 +1,30 @@
 .hamburger {
-
     display: flex;
-
+    width: 30px;  /* Add specific size */
+    height: 30px; /* Add specific size */
 }
 
- 
-
-.hamburger>div {
-
+.hamburger > div {
     position: relative;
-
     width: 100%;
-
     height: 2px;
-
-    background-color: var(--cfLightPink);
-
+    background-color: #000; /* Change to BLACK so it shows on the light header */
     transition: all 0.4s;
-
 }
 
- 
-
-.hamburger>div::before,
-
-.hamburger>div::after {
-
+/* The top and bottom bars of the hamburger */
+.hamburger > div::before,
+.hamburger > div::after {
     content: '';
-
     position: absolute;
-
-    top: 10px;
-
+    top: -10px;
     width: 100%;
-
     height: 2px;
-
-    background: inherit;
-
+    background: inherit; /* Inherits the black color */
 }
 
- 
-
-.hamburger>div::after {
-
-    top: -10px;
-
+.hamburger > div::after {
+    top: 10px;
 }
 
  
@@ -72,7 +51,9 @@
 
 .mobileMenu {
 
-    background-color: var(--cfBlue);
+    background-color: whitesmoke;
+    width: 100%;
+    height: 100vh;
 
 }
 
@@ -162,3 +143,34 @@
 
 }
 
+
+/* --- DESKTOP DEFAULTS --- */
+
+/* Hide the mobile hamburger button and menu by default */
+.mobileMenuContainer {
+    display: none;
+}
+
+/* Ensure the standard horizontal navigation is visible */
+nav .nav {
+    display: flex;
+}
+
+/* --- MOBILE BREAKPOINT (850px and below) --- */
+@media (max-width: 850px) {
+    /* Show the hamburger container */
+    .mobileMenuContainer {
+        display: block; 
+    }
+
+    /* Hide the standard horizontal links */
+    nav .nav {
+        display: none !important;
+    }
+
+    /* Adjust the nav bar to make room for the hamburger icon */
+    nav {
+        justify-content: flex-start;
+        padding-left: 20px;
+    }
+}

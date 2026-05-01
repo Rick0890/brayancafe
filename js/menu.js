@@ -28,7 +28,7 @@ function generateCard(name, price, desc, imageURL) {
             <div class="card-body">
                 <h5 class="card-title">${name}</h5>
                 <p class="card-text">${desc}</p>
-                <p class="card-text">$$${price}</p>
+                <p class="card-text">$${price}</p>
             </div>
         </div>
     `;
@@ -54,19 +54,27 @@ function populateMeals(meals) {
 function populateBeverages(hotBevs, otherBevs) {
     let menu = document.getElementById('menu');
 
+    // Handle Hot Beverages
     for (let i = 0, n = hotBevs.length; i < n; i++) {
         let size = `Coffee and hot chocolates - ${hotBevs[i].getElementsByTagName("size")[0].textContent}`;
         let price = hotBevs[i].getElementsByTagName("price")[0].textContent;
-        let imageURL = "images/beverage.jpg";
+        
+        // Change: Fetch imageURL from XML
+        let imageURL = hotBevs[i].getElementsByTagName("imageURL")[0].textContent;
+        
         let desc = hotBevs[i].getElementsByTagName("description")[0].textContent;
         menu.appendChild(generateCard(size, price, desc, imageURL));
     }
 
+    // Handle Other Beverages
     for (let i = 0, n = otherBevs.length; i < n; i++) {
         let name = otherBevs[i].getElementsByTagName("name")[0].textContent;
         let price = otherBevs[i].getElementsByTagName("price")[0].textContent;
-        let imageURL = "images/beverage.jpg";
-        let desc = "";
+        
+        // Change: Fetch imageURL from XML
+        let imageURL = otherBevs[i].getElementsByTagName("imageURL")[0].textContent;
+        
+        let desc = ""; 
         menu.appendChild(generateCard(name, price, desc, imageURL));
     }
 }

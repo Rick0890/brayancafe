@@ -38,7 +38,7 @@ function populateBranches(branches) {
         let address = branch.getElementsByTagName("address")[0].textContent;
         let contact = branch.getElementsByTagName("contact")[0].textContent;
         let hours = branch.getElementsByTagName("hours")[0].textContent;
-        let mapsLink = branch.getElementsByTagName("maps_link")[0].textContent;
+        let mapsLink = branch.getElementsByTagName("mapsLink")[0].textContent;
         cards.appendChild(generateCard(address, contact, hours, mapsLink));
     })
 }

@@ -1,9 +1,14 @@
 article {
-
-    margin: 5vh 20vw;
-
+    margin: 0; /* Change from 5vh 20vw to 0 to remove the gap */
+    width: 100%;
 }
 
+.banner {
+    display: block; /* Removes any tiny whitespace at the bottom of the image */
+    width: 100%;
+    margin-top: 0; 
+    padding-top: 0;
+}
  
 
 article>h2 {
@@ -47,9 +52,10 @@ li>ul {
  
 
 .about {
-
     text-align: justify;
-
+    font-size: 1.4rem;  /* bigger paragraph */
+    line-height: 1.8;   /* better readability */
+    margin-top: 2vh;
 }
 
  
@@ -62,6 +68,9 @@ li>ul {
 
 }
 
+.about p {
+    margin-bottom: 2vh; /* Keeps paragraphs from sticking together */
+}
  
 
 .centerText {
@@ -362,9 +371,48 @@ for the logo to fit.*/
 
 }
 
- 
+.inputGroup textarea {
+    flex-grow: 2;
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    font-family: arial;
+    resize: vertical; /* Allows user to expand height but not width */
+}
+
+
+.inputGroup label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
 
  
+
+#menu .card-img-top {
+    width: 100% !important;   /* Forces image to span the full width of the card */
+    height: 250px !important; /* Sets a consistent height for all images */
+    object-fit: cover;        /* This is the magic part: it scales the image to fill the space without stretching */
+    display: block;           /* Removes any bottom whitespace */
+}
+
+/* Ensure the card itself doesn't have internal padding that squeezes the image */
+#menu .card {
+    overflow: hidden;         /* Keeps the rounded corners of the card looking clean */
+    border: none;
+}
+
+/* Fix for the card-body alignment */
+#menu .card-body {
+    padding: 1.25rem;
+    background-color: #f8f9fa; /* Matches the card background */
+}
+
+#menu .card-img-top {
+    width: 100% !important;
+    height: 250px !important;
+    object-fit: contain; /* Shows the full image, no cutting */
+    background-color: #ffffff; /* Fills empty gaps with white */
+}
 
 /* @media (max-width: 850px) and (max-height: 440px) */
 
@@ -374,7 +422,16 @@ for the logo to fit.*/
 
 /*For tablet portrait*/
 
- 
+ @media(min-width: 500px) and (min-height: 441px) {
+    .registrationForm {
+        width: 100%; /* Let the Bootstrap column classes handle the width */
+        max-width: 800px;
+        margin: 2vh auto;
+        padding: 2rem;
+        background-color: var(--cfWhite); /* Optional: distinct background */
+        border-radius: 8px;
+    }
+}
 
 @media(min-width: 500px) and (min-height: 710px) {
 
@@ -402,4 +459,12 @@ for the logo to fit.*/
 
     }
 
+}
+
+@media(min-width: 500px) and (min-height: 441px) {
+    .registrationForm {
+        width: 90%; /* Changed from 50vw to 90% or 100% to fill the space */
+        max-width: 1200px; /* Optional: keeps it from getting too wide on huge screens */
+        margin: 5vh auto;
+    }
 }
